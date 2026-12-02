@@ -26,7 +26,19 @@ function stepPhoto(dir) {
 for (let i = 1; i <= totalPhotos; i++) {
   const item = document.createElement('div');
   item.className = 'photo-card';
-  item.innerHTML = `<img src="${i}.jpg" loading="lazy" alt="Фотография ${i}">`;
+  
+  const img = document.createElement('img');
+  img.src = `${i}.jpg`;
+  img.loading = 'lazy';
+  img.alt = `Фотография ${i}`;
+  
+  img.onload = () => {
+    if (img.naturalWidth > img.naturalHeight) {
+      item.classList.add('is-wide');
+    }
+  };
+  
+  item.appendChild(img);
   item.onclick = () => openPhoto(i);
   grid.appendChild(item);
 }
