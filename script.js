@@ -1,4 +1,4 @@
-const startPhoto = 2;
+const startPhoto = 1;
 const totalPhotos = 22;
 const grid = document.getElementById('gallery');
 const box = document.getElementById('lightbox');
