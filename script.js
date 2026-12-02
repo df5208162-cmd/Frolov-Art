@@ -1,39 +1,47 @@
-const cards = document.querySelectorAll('.photo-card');
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lbImg');
-let currentIndex = 0;
+const totalPhotos = 22;
+const grid = document.getElementById('gallery');
+const box = document.getElementById('lightbox');
+const boxImg = document.getElementById('lbImg');
+let current = 1;
 
-function openLightbox(index) {
-  currentIndex = index;
-  lbImg.src = cards[currentIndex].querySelector('img').src;
-  lightbox.classList.add('open');
+function openPhoto(num) {
+  current = num;
+  boxImg.src = `${current}.jpg`;
+  box.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function closeLightbox() {
-  lightbox.classList.remove('open');
+function closePhoto() {
+  box.classList.remove('open');
   document.body.style.overflow = '';
 }
 
-function showNext(dir) {
-  currentIndex = (currentIndex + dir + cards.length) % cards.length;
-  openLightbox(currentIndex);
+function stepPhoto(dir) {
+  current += dir;
+  if (current > totalPhotos) current = 1;
+  if (current < 1) current = totalPhotos;
+  openPhoto(current);
 }
 
-cards.forEach((card, index) => {
-  card.addEventListener('click', () => openLightbox(index));
-});
+for (let i = 1; i <= totalPhotos; i++) {
+  const item = document.createElement('div');
+  item.className = 'photo-card';
+  item.innerHTML = `<img src="${i}.jpg" loading="lazy" alt="Фотография ${i}">`;
+  item.onclick = () => openPhoto(i);
+  grid.appendChild(item);
+}
 
-document.getElementById('lbClose').addEventListener('click', closeLightbox);
-document.getElementById('lbNext').addEventListener('click', () => showNext(1));
-document.getElementById('lbPrev').addEventListener('click', () => showNext(-1));
-lightbox.addEventListener('click', e => {
-  if (e.target === lightbox) closeLightbox();
-});
+document.getElementById('lbClose').onclick = closePhoto;
+document.getElementById('lbPrev').onclick = () => stepPhoto(-1);
+document.getElementById('lbNext').onclick = () => stepPhoto(1);
 
-document.addEventListener('keydown', e => {
-  if (!lightbox.classList.contains('open')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowRight') showNext(1);
-  if (e.key === 'ArrowLeft') showNext(-1);
+box.onclick = (e) => {
+  if (e.target === box) closePhoto();
+};
+
+document.addEventListener('keydown', (e) => {
+  if (!box.classList.contains('open')) return;
+  if (e.key === 'Escape') closePhoto();
+  if (e.key === 'ArrowRight') stepPhoto(1);
+  if (e.key === 'ArrowLeft') stepPhoto(-1);
 });
