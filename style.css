@@ -23,9 +23,9 @@ a {
 }
 
 .top-bar {
-  max-width: 1040px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 28px 24px;
+  padding: 32px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,13 +33,13 @@ a {
 
 .brand {
   font-size: 13px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
 .menu {
   display: flex;
-  gap: 24px;
+  gap: 28px;
   font-size: 13px;
   color: #8c8a84;
 }
@@ -49,38 +49,70 @@ a {
 }
 
 .container {
-  max-width: 1040px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 12px 24px 80px;
+  padding: 24px 28px 100px;
 }
 
+/* Творческая галерея с большим пространством и асимметрией */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 72px;
+  row-gap: 96px;
+  align-items: center;
 }
 
 .photo-card {
-  aspect-ratio: 3 / 4;
-  background: #161616;
-  overflow: hidden;
   cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+/* Художественное смещение и разные масштабы для ритма */
+.photo-card:nth-child(4n + 1) {
+  width: 86%;
+  justify-self: start;
+}
+
+.photo-card:nth-child(4n + 2) {
+  width: 92%;
+  justify-self: end;
+  transform: translateY(48px);
+}
+
+.photo-card:nth-child(4n + 3) {
+  width: 94%;
+  justify-self: center;
+  transform: translateY(-24px);
+}
+
+.photo-card:nth-child(4n + 4) {
+  width: 82%;
+  justify-self: start;
+  transform: translateY(36px);
+}
+
+/* Горизонтальные фото получают больше ширины, не обрезая края */
+.photo-card.is-wide {
+  width: 100% !important;
 }
 
 .photo-card img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease, filter 0.35s ease;
+  filter: brightness(0.95);
 }
 
 .photo-card:hover img {
-  transform: scale(1.02);
+  transform: scale(1.025);
+  filter: brightness(1);
 }
 
+/* Блок прайса */
 .info-block {
-  margin-top: 88px;
+  margin-top: 150px;
   display: flex;
   justify-content: center;
 }
@@ -89,7 +121,7 @@ a {
   width: 100%;
   max-width: 480px;
   border: 1px solid #262626;
-  padding: 34px 32px;
+  padding: 36px 32px;
   background: #131313;
 }
 
@@ -147,7 +179,7 @@ a {
 }
 
 .footer {
-  margin-top: 72px;
+  margin-top: 84px;
   padding-top: 24px;
   border-top: 1px solid #222;
   display: flex;
@@ -161,10 +193,11 @@ a {
   color: #eae6df;
 }
 
+/* Полноэкранный просмотр */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(0, 0, 0, 0.96);
   display: none;
   align-items: center;
   justify-content: center;
@@ -202,10 +235,33 @@ a {
 .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
+/* Сохраняем творческую асимметрию и воздух на телефоне */
 @media (max-width: 760px) {
+  .top-bar {
+    padding: 24px 18px;
+  }
+  .menu {
+    gap: 16px;
+    font-size: 12px;
+  }
+  .container {
+    padding: 16px 18px 72px;
+  }
   .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    column-gap: 24px;
+    row-gap: 48px;
+  }
+  .photo-card:nth-child(4n + 2) {
+    transform: translateY(24px);
+  }
+  .photo-card:nth-child(4n + 3) {
+    transform: translateY(-10px);
+  }
+  .photo-card:nth-child(4n + 4) {
+    transform: translateY(18px);
+  }
+  .info-block {
+    margin-top: 100px;
   }
   .price-box {
     padding: 28px 22px;
