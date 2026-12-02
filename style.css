@@ -1,12 +1,11 @@
 :root {
-  --bg-main: #111111;
-  --bg-card: #161616;
-  --text-primary: #eceae4;
-  --text-secondary: #8c8a84;
-  --accent: #c8b69e;
+  --bg: #0f0f0f;
+  --surface: #151515;
+  --text: #eceae4;
+  --muted: #8a8882;
   --border: rgba(236, 234, 228, 0.12);
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *, *::before, *::after {
@@ -17,303 +16,233 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
   font-weight: 300;
-  line-height: 1.65;
   font-size: 16px;
 }
 
 body {
   width: 100%;
   overflow-x: hidden;
-  overflow-wrap: break-word;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
+/* Минималистичная шапка в стиле Trueunicorn */
 header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
   width: 100%;
-  padding: 20px 6%;
+  padding: 24px 4%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(17, 17, 17, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(15, 15, 15, 0.94);
+  backdrop-filter: blur(8px);
   z-index: 100;
 }
 
 .logo {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: 0.22em;
+  font-size: 0.85rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
+  font-weight: 400;
 }
 
 nav {
   display: flex;
   gap: 32px;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-nav a:hover {
-  color: var(--text-primary);
-}
-
-section {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 100px 6%;
-}
-
-.kicker {
-  display: block;
   font-size: 0.72rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 14px;
+  color: var(--muted);
 }
 
-h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4vw, 3.2rem);
-  font-weight: 400;
-  line-height: 1.15;
-  margin-bottom: 42px;
+nav a:hover {
+  color: var(--text);
 }
 
-.hero {
-  min-height: 86vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 140px;
-  border-bottom: 1px solid var(--border);
+/* Сплошная галерея без обрезки пропорций (как на Trueunicorn / Kombiner) */
+.gallery-section {
+  padding: 10px 4% 90px;
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
-.hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5.5vw, 4.8rem);
-  font-weight: 400;
-  line-height: 1.08;
-  max-width: 860px;
-  margin-bottom: 24px;
-}
-
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent);
-}
-
-.hero p {
-  max-width: 540px;
-  color: var(--text-secondary);
-  font-size: 1rem;
-  margin-bottom: 38px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  padding: 15px 30px;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  border: 1px solid var(--text-primary);
-  cursor: pointer;
-  display: inline-block;
-  text-align: center;
-}
-
-.btn-solid {
-  background: var(--text-primary);
-  color: var(--bg-main);
-  font-weight: 400;
-}
-
-.btn-solid:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.section-head {
-  margin-bottom: 36px;
-}
-
-.section-head h2 {
-  margin-bottom: 0;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
+.masonry-gallery {
+  column-count: 3;
+  column-gap: 14px;
 }
 
 .photo-card {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  background: var(--bg-card);
-  overflow: hidden;
+  break-inside: avoid;
+  margin-bottom: 14px;
   cursor: pointer;
+  overflow: hidden;
+  background: var(--surface);
 }
 
 .photo-card img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-  transition: transform 0.7s ease, filter 0.4s ease;
-  filter: brightness(0.94);
+  transition: transform 0.6s ease, opacity 0.4s ease;
 }
 
 .photo-card:hover img {
-  transform: scale(1.03);
-  filter: brightness(1);
+  transform: scale(1.015);
+  opacity: 0.92;
 }
 
-.consult-section {
+/* Блок информации и прайса */
+.info-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 90px 4%;
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 }
 
-.consult-box {
-  max-width: 720px;
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 70px;
+  align-items: start;
 }
 
-.consult-box p {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  margin-bottom: 22px;
+.label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
 }
 
-.consult-box .btn {
-  margin-top: 12px;
+.about-col h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 24px;
 }
 
-.price-single-wrap {
-  max-width: 640px;
+.about-col p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
 
-.price-card-editorial {
-  background: var(--bg-card);
+.about-col .conditions {
+  font-size: 0.85rem;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Прайс точно как на твоем скриншоте */
+.price-col {
+  background: var(--surface);
   border: 1px solid var(--border);
-  padding: 40px 42px;
-  margin-bottom: 28px;
+  padding: 42px 44px;
 }
 
-.featured-editorial {
-  border-color: rgba(200, 182, 158, 0.45);
-  background: #1a1918;
-}
-
-.price-card-top {
+.price-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
-  padding-bottom: 24px;
-  margin-bottom: 28px;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
   border-bottom: 1px solid var(--border);
 }
 
-.price-tag {
-  font-size: 0.82rem;
-  letter-spacing: 0.24em;
+.price-title {
+  font-size: 0.85rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--muted);
 }
 
-.price-amount {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--text-primary);
+.price-value {
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  color: var(--text);
 }
 
-.editorial-list {
+.price-list {
   list-style: none;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.85;
-  color: var(--text-primary);
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  line-height: 1.9;
   margin-bottom: 34px;
 }
 
-.editorial-list li::before {
+.price-list li::before {
   content: "- ";
-  color: var(--text-secondary);
+  color: var(--muted);
 }
 
-.price-card-bottom .btn {
+.btn {
+  display: block;
   width: 100%;
-}
-
-.price-note {
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-.price-note strong {
-  color: var(--text-primary);
-  font-weight: 400;
-}
-
-.contact-section {
+  padding: 16px;
   text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Контакты */
+.contact-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 80px 4% 90px;
   border-top: 1px solid var(--border);
+  text-align: center;
 }
 
-.contact-section p {
-  max-width: 480px;
-  margin: 0 auto 32px;
-  color: var(--text-secondary);
-}
-
-.contact-links {
+.contact-row {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 40px;
+  margin: 28px 0 36px;
 }
 
-footer {
-  text-align: center;
-  padding: 30px 6%;
-  border-top: 1px solid var(--border);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+.contact-link {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid transparent;
 }
 
+.contact-link:hover {
+  border-bottom-color: var(--text);
+}
+
+.city {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+
+/* Полноэкранный просмотр */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(10, 10, 10, 0.96);
+  background: rgba(10, 10, 10, 0.97);
   display: none;
   align-items: center;
   justify-content: center;
@@ -325,36 +254,56 @@ footer {
   display: flex;
 }
 
-.lightbox-content {
+.lightbox-content img {
   max-width: 92vw;
   max-height: 88vh;
-  text-align: center;
-}
-
-.lightbox-content img {
-  max-width: 100%;
-  max-height: 84vh;
   object-fit: contain;
+  display: block;
 }
 
 .lb-btn {
   position: absolute;
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  width: 44px;
-  height: 44px;
-  font-size: 1.5rem;
+  border: none;
+  color: var(--text);
+  font-size: 2.2rem;
   cursor: pointer;
+  padding: 16px;
+  opacity: 0.7;
 }
 
-.lb-close { top: 20px; right: 20px; }
-.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
-.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lb-btn:hover {
+  opacity: 1;
+}
 
-@media (max-width: 820px) {
-  nav { display: none; }
-  section { padding: 76px 6%; }
-  .price-card-editorial { padding: 28px 24px; }
-  .editorial-list { font-size: 1.2rem; }
+.lb-close { top: 14px; right: 20px; }
+.lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+/* Адаптив под планшеты и телефоны */
+@media (max-width: 960px) {
+  .masonry-gallery {
+    column-count: 2;
+  }
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    gap: 16px;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+  }
+  .masonry-gallery {
+    column-count: 1;
+  }
+  .price-col {
+    padding: 30px 24px;
+  }
+  .price-list {
+    font-size: 1.22rem;
+  }
 }
