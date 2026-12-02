@@ -58,3 +58,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') stepPhoto(1);
   if (e.key === 'ArrowLeft') stepPhoto(-1);
 });
+document.querySelectorAll('a[href*="t.me"]').forEach(link => {
+  link.href = 'https://' + 't.me/' + 'F0sce_dop';
+});
