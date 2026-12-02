@@ -4,29 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Дмитрий Фролов — Арт-фотография | Москва</title>
-  <meta name="description" content="Дмитрий Фролов — арт-фотография в Москве. Разработка идеи и образа, консультация перед съемкой.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
-    <section class="hero-cover" style="background-image: url('0.jpg');">
-    <div class="hero-shade"></div>
+  <header class="top-bar">
+    <a href="#" class="brand">ДМИТРИЙ ФРОЛОВ</a>
+    <nav class="menu">
+      <a href="#work">Работы</a>
+      <a href="#price">Прайс</a>
+      <a href="#contact">Связь</a>
+    </nav>
+  </header>
 
-    <header class="top-bar">
-      <a href="#" class="brand">ДМИТРИЙ ФРОЛОВ</a>
-      <nav class="menu">
-        <a href="#work">Работы</a>
-        <a href="#price">Прайс</a>
-        <a href="#contact">Связь</a>
-      </nav>
-    </header>
-
-    <div class="hero-title-block">
-      <h1>ДМИТРИЙ ФРОЛОВ — АРТ-ФОТОГРАФИЯ</h1>
-      <p>Москва • Индивидуальные и творческие съемки</p>
+  <section class="hero-split">
+    <div class="hero-photo">
+      <img src="0.jpg" alt="Дмитрий Фролов — обложка">
     </div>
-
-    <a href="#work" class="scroll-arrow" aria-label="Вниз к работам">↓</a>
+    <div class="hero-text">
+      <span class="kicker">МОСКВА</span>
+      <h1>ДМИТРИЙ ФРОЛОВ — АРТ-ФОТОГРАФИЯ</h1>
+      <p>Индивидуальные и творческие съемки. Помогаю придумать идею, собрать образ и подобрать место без лишних сложностей.</p>
+      <div class="hero-btns">
+        <a href="#work" class="btn btn-solid">Смотреть работы</a>
+        <a href="https://t.me/@F0sce_dop" target="_blank" class="btn">Записаться</a>
+      </div>
+    </div>
   </section>
 
   <main class="container">
@@ -48,23 +51,22 @@
           <li>Персональная онлайн-галерея на год</li>
         </ul>
         <p class="note">Москва (в пределах МКАД и рядом с метро). Консультация перед съемкой включена. Бронь даты — по предоплате 1 000 ₽.</p>
-        <a href="https://t.me/F0sce_dop" target="_blank" class="btn">Записаться</a>
-
+        <a href="https://t.me" target="_blank" class="btn btn-solid">Записаться</a>
       </div>
     </section>
 
     <footer id="contact" class="footer">
-      <a href="https://t.me/F0sce_dop" target="_blank">Telegram</a>
+      <a href="https://t.me/@F0sce_dop" target="_blank">Telegram</a>
     </footer>
   </main>
 
   <div class="lightbox" id="lightbox">
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Назад">‹</button>
-    <img id="lbImg" src="" alt="Просмотр кадра">
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Вперед">›</button>
+    <button class="lb-btn lb-close" id="lbClose">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-btn lb-next" id="lbNext">›</button>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
