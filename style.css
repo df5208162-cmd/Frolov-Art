@@ -1,11 +1,10 @@
 :root {
-  --bg-main: #0a0a0b;
-  --bg-card: #121215;
-  --bg-elevated: #18181c;
-  --text-primary: #eae6df;
-  --text-secondary: #98979c;
-  --accent: #c5a880;
-  --border: rgba(234, 230, 223, 0.12);
+  --bg-main: #111111;
+  --bg-card: #161616;
+  --text-primary: #eceae4;
+  --text-secondary: #8c8a84;
+  --accent: #c8b69e;
+  --border: rgba(236, 234, 228, 0.12);
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -22,7 +21,7 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-weight: 300;
-  line-height: 1.6;
+  line-height: 1.65;
   font-size: 16px;
 }
 
@@ -38,34 +37,35 @@ a {
   transition: all 0.25s ease;
 }
 
+/* Шапка в стиле Trueunicorn */
 header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 18px 5%;
+  padding: 20px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(10, 10, 11, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   z-index: 100;
 }
 
 .logo {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 nav {
   display: flex;
-  gap: 28px;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  gap: 32px;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -76,43 +76,44 @@ nav a:hover {
 
 section {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 96px 5%;
+  padding: 100px 6%;
 }
 
-.section-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  margin-bottom: 10px;
+.kicker {
   display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
 }
 
 h2 {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
   font-weight: 400;
   line-height: 1.15;
-  margin-bottom: 40px;
+  margin-bottom: 42px;
 }
 
+/* Первый экран */
 .hero {
-  min-height: 90vh;
+  min-height: 86vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 130px;
+  padding-top: 140px;
   border-bottom: 1px solid var(--border);
 }
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 5.8vw, 5rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.8rem);
   font-weight: 400;
   line-height: 1.08;
-  max-width: 900px;
+  max-width: 860px;
   margin-bottom: 24px;
 }
 
@@ -122,9 +123,9 @@ h2 {
 }
 
 .hero p {
-  max-width: 560px;
+  max-width: 540px;
   color: var(--text-secondary);
-  font-size: 1.05rem;
+  font-size: 1rem;
   margin-bottom: 38px;
 }
 
@@ -135,33 +136,34 @@ h2 {
 }
 
 .btn {
-  padding: 14px 30px;
-  font-size: 0.82rem;
-  letter-spacing: 0.1em;
+  padding: 15px 30px;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   border: 1px solid var(--text-primary);
   cursor: pointer;
-  text-align: center;
   display: inline-block;
+  text-align: center;
 }
 
-.btn-primary {
+.btn-solid {
   background: var(--text-primary);
   color: var(--bg-main);
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.btn-primary:hover {
+.btn-solid:hover {
   background: var(--accent);
   border-color: var(--accent);
 }
 
-.btn-outline:hover {
+.btn-ghost:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.gallery-header {
+/* Галерея в стиле Kombiner / Trueunicorn */
+.section-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -170,14 +172,13 @@ h2 {
   margin-bottom: 36px;
 }
 
-.gallery-header h2 {
+.section-head h2 {
   margin-bottom: 0;
 }
 
 .filters {
   display: flex;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
 .filter-btn {
@@ -185,11 +186,10 @@ h2 {
   border: 1px solid var(--border);
   color: var(--text-secondary);
   padding: 8px 16px;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.25s ease;
 }
 
 .filter-btn.active,
@@ -200,17 +200,16 @@ h2 {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
 }
 
 .photo-card {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   background: var(--bg-card);
   overflow: hidden;
   cursor: pointer;
-  border: 1px solid var(--border);
 }
 
 .photo-card img {
@@ -218,8 +217,8 @@ h2 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease, filter 0.4s ease;
-  filter: brightness(0.92);
+  transition: transform 0.7s ease, filter 0.4s ease;
+  filter: brightness(0.94);
 }
 
 .photo-card:hover img {
@@ -230,13 +229,13 @@ h2 {
 .photo-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10,10,11,0.9) 0%, transparent 50%);
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.85) 0%, transparent 45%);
   opacity: 0;
   transition: opacity 0.3s ease;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 20px;
+  padding: 22px;
 }
 
 .photo-card:hover .photo-overlay {
@@ -245,160 +244,108 @@ h2 {
 
 .photo-title {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
-  color: var(--text-primary);
+  font-size: 1.35rem;
 }
 
 .photo-meta {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
-.approach-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 48px;
+/* Блок консультации вместо техники */
+.consult-section {
   border-top: 1px solid var(--border);
-  padding-top: 48px;
+  border-bottom: 1px solid var(--border);
 }
 
-.approach-text p {
+.consult-box {
+  max-width: 720px;
+}
+
+.consult-box p {
   color: var(--text-secondary);
-  margin-bottom: 20px;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+  margin-bottom: 22px;
 }
 
-.approach-text strong {
-  color: var(--text-primary);
-  font-weight: 400;
+.consult-box .btn {
+  margin-top: 12px;
 }
 
-.gear-box {
+/* Карточка прайса как на скриншоте */
+.price-single-wrap {
+  max-width: 640px;
+}
+
+.price-card-editorial {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 32px;
-  width: 100%;
+  padding: 40px 42px;
+  margin-bottom: 28px;
 }
 
-.gear-box h3 {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 400;
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-
-.gear-list {
-  list-style: none;
-}
-
-.gear-list li {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
+.price-card-top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  font-size: 0.92rem;
-}
-
-.gear-list li:last-child {
-  border-bottom: none;
-}
-
-.gear-cat {
-  color: var(--text-secondary);
-  flex-shrink: 0;
-}
-
-.gear-val {
-  text-align: right;
-}
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin-bottom: 40px;
-}
-
-.price-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  padding: 36px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.3s ease;
-}
-
-.price-card:hover {
-  border-color: var(--accent);
-}
-
-.price-card.featured {
-  background: var(--bg-elevated);
-  border-color: rgba(197, 168, 128, 0.45);
-}
-
-.price-name {
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  margin-bottom: 6px;
-}
-
-.price-cost {
-  font-size: 1.5rem;
-  color: var(--accent);
-  margin-bottom: 22px;
-  font-weight: 400;
-}
-
-.price-features {
-  list-style: none;
+  padding-bottom: 24px;
   margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-tag {
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: var(--text-secondary);
-  font-size: 0.92rem;
 }
 
-.price-features li {
-  margin-bottom: 11px;
-  padding-left: 16px;
-  position: relative;
+.price-amount {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--text-primary);
 }
 
-.price-features li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
+.editorial-list {
+  list-style: none;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+  margin-bottom: 34px;
 }
 
-.price-card .btn {
+.editorial-list li::before {
+  content: "- ";
+  color: var(--text-secondary);
+}
+
+.price-card-bottom .btn {
   width: 100%;
 }
 
-.conditions-note {
-  background: var(--bg-card);
-  border-left: 2px solid var(--accent);
-  padding: 22px 26px;
+.price-note {
   color: var(--text-secondary);
   font-size: 0.92rem;
+  line-height: 1.65;
 }
 
-.conditions-note strong {
+.price-note strong {
   color: var(--text-primary);
   font-weight: 400;
 }
 
+/* Контакты */
 .contact-section {
   text-align: center;
   border-top: 1px solid var(--border);
-  padding-bottom: 110px;
 }
 
 .contact-section p {
-  max-width: 520px;
+  max-width: 480px;
   margin: 0 auto 32px;
   color: var(--text-secondary);
 }
@@ -412,16 +359,18 @@ h2 {
 
 footer {
   text-align: center;
-  padding: 28px 5%;
+  padding: 30px 6%;
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
 }
 
+/* Лайтбокс */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(5, 5, 6, 0.96);
+  background: rgba(10, 10, 10, 0.96);
   display: none;
   align-items: center;
   justify-content: center;
@@ -443,7 +392,6 @@ footer {
   max-width: 100%;
   max-height: 76vh;
   object-fit: contain;
-  border: 1px solid var(--border);
 }
 
 .lightbox-caption {
@@ -455,46 +403,22 @@ footer {
 
 .lb-btn {
   position: absolute;
-  background: rgba(10, 10, 11, 0.6);
+  background: transparent;
   border: 1px solid var(--border);
   color: var(--text-primary);
   width: 44px;
   height: 44px;
   font-size: 1.5rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lb-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 .lb-close { top: 20px; right: 20px; }
 .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
-@media (max-width: 900px) {
-  .approach-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  nav {
-    display: none;
-  }
-  section {
-    padding: 72px 5%;
-  }
-}
-
-@media (max-width: 480px) {
-  .gear-list li {
-    flex-direction: column;
-    gap: 4px;
-  }
-  .gear-val {
-    text-align: left;
-  }
+@media (max-width: 820px) {
+  nav { display: none; }
+  section { padding: 76px 6%; }
+  .price-card-editorial { padding: 28px 24px; }
+  .editorial-list { font-size: 1.2rem; }
 }
