@@ -1,8 +1,9 @@
+const startPhoto = 2;
 const totalPhotos = 22;
 const grid = document.getElementById('gallery');
 const box = document.getElementById('lightbox');
 const boxImg = document.getElementById('lbImg');
-let current = 1;
+let current = startPhoto;
 
 function openPhoto(num) {
   current = num;
@@ -18,12 +19,12 @@ function closePhoto() {
 
 function stepPhoto(dir) {
   current += dir;
-  if (current > totalPhotos) current = 1;
-  if (current < 1) current = totalPhotos;
+  if (current > totalPhotos) current = startPhoto;
+  if (current < startPhoto) current = totalPhotos;
   openPhoto(current);
 }
 
-for (let i = 1; i <= totalPhotos; i++) {
+for (let i = startPhoto; i <= totalPhotos; i++) {
   const item = document.createElement('div');
   item.className = 'photo-card';
   
