@@ -3,94 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ДМИТРИЙ ФРОЛОВ — Фотограф | Москва</title>
-  <meta name="description" content="Портретный и творческий фотограф в Москве. Арт-съемка, разработка образа, консультация по локациям.">
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <title>Дмитрий Фролов — Фотограф | Москва</title>
+  <meta name="description" content="Портретный и творческий фотограф в Москве. Арт-съемка, разработка образа, консультация перед съемкой.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <a href="#" class="logo">ДМИТРИЙ ФРОЛОВ</a>
-    <nav>
-      <a href="#work">ПОРТФОЛИО</a>
-      <a href="#price">ЦЕНА</a>
-      <a href="#contact">КОНТАКТЫ</a>
+  <header class="top-bar">
+    <a href="#" class="brand">ДМИТРИЙ ФРОЛОВ</a>
+    <nav class="menu">
+      <a href="#work">Работы</a>
+      <a href="#price">Прайс</a>
+      <a href="#contact">Связь</a>
     </nav>
   </header>
 
-  <main>
-    <section id="work" class="gallery-section">
-      <div class="masonry-gallery">
-        <div class="photo-card"><img src="1.jpg" loading="lazy" alt="Фотография 1"></div>
-        <div class="photo-card"><img src="2.jpg" loading="lazy" alt="Фотография 2"></div>
-        <div class="photo-card"><img src="3.jpg" loading="lazy" alt="Фотография 3"></div>
-        <div class="photo-card"><img src="4.jpg" loading="lazy" alt="Фотография 4"></div>
-        <div class="photo-card"><img src="5.jpg" loading="lazy" alt="Фотография 5"></div>
-        <div class="photo-card"><img src="6.jpg" loading="lazy" alt="Фотография 6"></div>
-        <div class="photo-card"><img src="7.jpg" loading="lazy" alt="Фотография 7"></div>
-        <div class="photo-card"><img src="8.jpg" loading="lazy" alt="Фотография 8"></div>
-        <div class="photo-card"><img src="9.jpg" loading="lazy" alt="Фотография 9"></div>
-        <div class="photo-card"><img src="10.jpg" loading="lazy" alt="Фотография 10"></div>
-        <div class="photo-card"><img src="11.jpg" loading="lazy" alt="Фотография 11"></div>
-        <div class="photo-card"><img src="12.jpg" loading="lazy" alt="Фотография 12"></div>
-        <div class="photo-card"><img src="13.jpg" loading="lazy" alt="Фотография 13"></div>
-        <div class="photo-card"><img src="14.jpg" loading="lazy" alt="Фотография 14"></div>
-        <div class="photo-card"><img src="15.jpg" loading="lazy" alt="Фотография 15"></div>
-        <div class="photo-card"><img src="16.jpg" loading="lazy" alt="Фотография 16"></div>
-        <div class="photo-card"><img src="17.jpg" loading="lazy" alt="Фотография 17"></div>
-        <div class="photo-card"><img src="18.jpg" loading="lazy" alt="Фотография 18"></div>
-        <div class="photo-card"><img src="19.jpg" loading="lazy" alt="Фотография 19"></div>
-        <div class="photo-card"><img src="20.jpg" loading="lazy" alt="Фотография 20"></div>
-        <div class="photo-card"><img src="21.jpg" loading="lazy" alt="Фотография 21"></div>
-        <div class="photo-card"><img src="22.jpg" loading="lazy" alt="Фотография 22"></div>
-      </div>
+  <main class="container">
+    <section id="work">
+      <div class="gallery" id="gallery"></div>
     </section>
 
-    <section id="price" class="info-section">
-      <div class="info-grid">
-        <div class="about-col">
-          <span class="label">О СЪЕМКЕ</span>
-          <h2>Помогаю создать историю без лишних сложностей</h2>
-          <p>Вам не нужно думать о технических деталях или о том, как встать в кадре. Перед съемкой мы проводим консультацию: обсуждаем идею, подбираем локацию и собираем образ под ваше настроение.</p>
-          <p class="conditions">Съемки проходят в Москве в пределах МКАД и рядом с метро (выезд за МКАД обсуждается отдельно). Бронь даты — по предоплате 1 000 ₽.</p>
+    <section id="price" class="info-block">
+      <div class="price-box">
+        <div class="price-head">
+          <span>АРТ-СЪЕМКА</span>
+          <strong>10 000 ₽</strong>
         </div>
-
-        <div class="price-col">
-          <div class="price-header">
-            <span class="price-title">АРТ-СЪЕМКА</span>
-            <span class="price-value">10 000 ₽</span>
-          </div>
-          <ul class="price-list">
-            <li>2 часа съемки</li>
-            <li>Разработка идеи и образа под ключ</li>
-            <li>Подбор референсов, одежды и локации</li>
-            <li>от 30 кадров в авторской обработке</li>
-            <li>Персональная онлайн-галерея на год</li>
-          </ul>
-          <a href="https://t.me" target="_blank" class="btn">ЗАПИСАТЬСЯ НА СЪЕМКУ</a>
-        </div>
+        <ul>
+          <li>2 часа съемки</li>
+          <li>Разработка идеи и образа под ключ</li>
+          <li>Подбор референсов, одежды и локации</li>
+          <li>От 30 кадров в авторской обработке</li>
+          <li>Персональная онлайн-галерея на год</li>
+        </ul>
+        <p class="note">Москва (в пределах МКАД и рядом с метро). Консультация перед съемкой включена. Бронь даты — по предоплате 1 000 ₽.</p>
+        <a href="https://t.me" target="_blank" class="btn">Записаться</a>
       </div>
     </section>
 
-    <section id="contact" class="contact-section">
-      <span class="label">КОНТАКТЫ</span>
-      <div class="contact-row">
-        <a href="https://t.me" target="_blank" class="contact-link">TELEGRAM</a>
-        <a href="mailto:твой@email.ru" class="contact-link">ПОЧТА</a>
-      </div>
-      <div class="city">МОСКВА</div>
-    </section>
+    <footer id="contact" class="footer">
+      <a href="https://t.me" target="_blank">Telegram</a>
+      <a href="mailto:твой@email.ru">Email</a>
+    </footer>
   </main>
 
   <div class="lightbox" id="lightbox">
     <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
     <button class="lb-btn lb-prev" id="lbPrev" aria-label="Назад">‹</button>
-    <div class="lightbox-content">
-      <img id="lbImg" src="" alt="Просмотр кадра">
-    </div>
+    <img id="lbImg" src="" alt="Просмотр кадра">
     <button class="lb-btn lb-next" id="lbNext" aria-label="Вперед">›</button>
   </div>
 
