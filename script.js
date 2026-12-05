@@ -1,72 +1,123 @@
-const startPhoto = 1;
-const totalPhotos = 22;
-const grid = document.getElementById('gallery');
+// Настройки серий (номера фото от и до)
+const seriesData = {
+  1: { title: 'СЕРИЯ I', start: 1, end: 7 },
+  2: { title: 'СЕРИЯ II', start: 8, end: 15 },
+  3: { title: 'СЕРИЯ III', start: 16, end: 22 }
+};
+
 const box = document.getElementById('lightbox');
 const boxImg = document.getElementById('lbImg');
+let currentList = [];
+let currentIndex = 0;
 
-let rangeStart = startPhoto;
-let rangeEnd = totalPhotos;
-let current = startPhoto;
-
-function openPhoto(num, min = startPhoto, max = totalPhotos) {
-  rangeStart = min;
-  rangeEnd = max;
-  current = num;
-  boxImg.src = `${current}.jpg`;
+function openLightbox(list, index) {
+  currentList = list;
+  currentIndex = index;
+  boxImg.src = currentList[currentIndex];
   box.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function closePhoto() {
+function closeLightbox() {
   box.classList.remove('open');
   document.body.style.overflow = '';
 }
 
-function stepPhoto(dir) {
-  current += dir;
-  if (current > rangeEnd) current = rangeStart;
-  if (current < rangeStart) current = rangeEnd;
-  boxImg.src = `${current}.jpg`;
+function stepLightbox(dir) {
+  if (!currentList.length) return;
+  currentIndex = (currentIndex + dir + currentList.length) % currentList.length;
+  boxImg.src = currentList[currentIndex];
 }
 
-for (let i = startPhoto; i <= totalPhotos; i++) {
-  const item = document.createElement('div');
-  item.className = 'photo-card';
-  
-  const img = document.createElement('img');
-  img.src = `${i}.jpg`;
-  img.loading = 'lazy';
-  img.alt = `Арт-фотография Москва ${i}`;
-  
-  item.appendChild(img);
-  item.onclick = () => openPhoto(i, startPhoto, totalPhotos);
-  grid.appendChild(item);
+// 1. Логика главной страницы: горизонтальная карусель из всех широких фото (0.jpg — 22.jpg)
+const track = document.getElementById('horizontalTrack');
+if (track) {
+  const widePhotos = [];
+  for (let i = 0; i <= 22; i++) {
+    const img = new Image();
+    img.src = `${i}.jpg`;
+    img.onload = () => {
+      if (img.naturalWidth > img.naturalHeight) {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-item';
+        const visibleImg = document.createElement('img');
+        visibleImg.src = `${i}.jpg`;
+        visibleImg.alt = `Горизонтальный кадр ${i}`;
+        slide.appendChild(visibleImg);
+
+        const idx = widePhotos.push(`${i}.jpg`) - 1;
+        slide.onclick = () => openLightbox(widePhotos, idx);
+        track.appendChild(slide);
+      }
+    };
+  }
+
+  // Прокрутка стрелками и колесиком мыши
+  document.getElementById('cPrev').onclick = () => track.scrollBy({ left: -520, behavior: 'smooth' });
+  document.getElementById('cNext').onclick = () => track.scrollBy({ left: 520, behavior: 'smooth' });
+
+  track.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      track.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
 }
 
-// Клик по карточке серии открывает просмотр именно этой серии
-document.querySelectorAll('.series-card').forEach(card => {
-  card.addEventListener('click', () => {
-    const s = Number(card.dataset.start);
-    const e = Number(card.dataset.end);
-    openPhoto(s, s, e);
+// 2. Логика страницы серии (series.html)
+const seriesGallery = document.getElementById('seriesGallery');
+if (seriesGallery) {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id') || '1';
+  const info = seriesData[id] || seriesData[1];
+
+  document.getElementById('seriesTitle').textContent = info.title;
+  document.title = `${info.title} — thrash FD`;
+
+  const photos = [];
+  for (let i = info.start; i <= info.end; i++) {
+    photos.push(`${i}.jpg`);
+  }
+
+  photos.forEach((src, index) => {
+    const card = document.createElement('div');
+    card.className = 'series-photo';
+    const img = document.createElement('img');
+    img.src = src;
+    img.loading = 'lazy';
+    img.onload = () => {
+      if (img.naturalWidth > img.naturalHeight) {
+        card.classList.add('is-wide');
+      }
+    };
+    card.appendChild(img);
+    card.onclick = () => openLightbox(photos, index);
+    seriesGallery.appendChild(card);
   });
-});
+}
 
-document.getElementById('lbClose').onclick = closePhoto;
-document.getElementById('lbPrev').onclick = () => stepPhoto(-1);
-document.getElementById('lbNext').onclick = () => stepPhoto(1);
-
-box.onclick = (e) => {
-  if (e.target === box) closePhoto();
-};
+// Управление лайтбоксом
+if (document.getElementById('lbClose')) {
+  document.getElementById('lbClose').onclick = closeLightbox;
+}
+if (document.getElementById('lbPrev')) {
+  document.getElementById('lbPrev').onclick = () => stepLightbox(-1);
+}
+if (document.getElementById('lbNext')) {
+  document.getElementById('lbNext').onclick = () => stepLightbox(1);
+}
+if (box) {
+  box.onclick = (e) => { if (e.target === box) closeLightbox(); };
+}
 
 document.addEventListener('keydown', (e) => {
-  if (!box.classList.contains('open')) return;
-  if (e.key === 'Escape') closePhoto();
-  if (e.key === 'ArrowRight') stepPhoto(1);
-  if (e.key === 'ArrowLeft') stepPhoto(-1);
+  if (!box || !box.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') stepLightbox(1);
+  if (e.key === 'ArrowLeft') stepLightbox(-1);
 });
 
+// Автоподстановка Telegram @F0sce_dop во все кнопки
 document.querySelectorAll('a[href*="t.me"]').forEach(link => {
   link.href = 'https://' + 't.me/' + 'F0sce_dop';
 });
