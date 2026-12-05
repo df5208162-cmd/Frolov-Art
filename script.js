@@ -37,7 +37,6 @@ if (track) {
   const origSlides = Array.from(track.querySelectorAll('.c-slide'));
   const photos = origSlides.map(s => s.querySelector('img').getAttribute('src'));
 
-  // Клонируем первые 3 слайда в конец для бесшовного цикла
   origSlides.slice(0, 3).forEach(slide => {
     track.appendChild(slide.cloneNode(true));
   });
@@ -82,7 +81,7 @@ if (track) {
   });
 }
 
-// 2. Вертикальная лента фотографий на странице серии (series.html)
+// 2. Сетка-галерея 4 фото в ряд на странице серии (series.html)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
@@ -94,7 +93,7 @@ if (seriesGallery) {
 
   info.photos.forEach((src, index) => {
     const card = document.createElement('div');
-    card.className = 'feed-photo';
+    card.className = 'grid-photo';
     card.innerHTML = `<img src="${src}" loading="lazy" alt="${info.title} ${index + 1}">`;
     card.onclick = () => openLightbox(info.photos, index);
     seriesGallery.appendChild(card);
