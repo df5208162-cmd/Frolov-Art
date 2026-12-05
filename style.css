@@ -64,13 +64,9 @@ a {
   user-select: none;
 }
 
-.brand-logo:hover {
-  opacity: 0.85;
-}
+.brand-logo:hover { opacity: 0.85; }
 
-.main-wrap {
-  padding-top: 112px;
-}
+.main-wrap { padding-top: 112px; }
 
 .carousel-section {
   max-width: 1380px;
@@ -135,8 +131,9 @@ a {
 .c-prev { left: 10px; }
 .c-next { right: 10px; }
 
+/* Симметричные горизонтальные карточки Настя и Петя на одном уровне */
 .series-section {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 20px 24px 80px;
 }
@@ -169,20 +166,19 @@ a {
 .series-editorial-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  column-gap: 16px;
-  row-gap: 90px;
+  column-gap: 28px;
+  row-gap: 64px;
   align-items: start;
 }
 
 .series-card-v2 { display: block; }
-.series-card-v2.offset-down { margin-top: 64px; }
 
 .series-img-wrap {
   width: 100%;
-  aspect-ratio: 4 / 3.4;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   background: #1a1a1a;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .series-img-wrap img {
@@ -211,10 +207,10 @@ a {
 
 .series-btn-row { text-align: center; }
 
-/* Вертикальная лента фотографий на страницах серий (Настя / Петя) */
+/* Обычная сетка-галерея 4 фото в ряд внутри серий и портфолио */
 .series-page-head {
   text-align: center;
-  padding: 36px 20px 60px;
+  padding: 36px 20px 56px;
 }
 
 .section-tag {
@@ -232,34 +228,37 @@ a {
   text-transform: uppercase;
 }
 
-.vertical-series-feed {
-  max-width: 820px;
+.grid-series-gallery {
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
-.feed-photo {
-  width: 100%;
+.grid-photo {
+  aspect-ratio: 3 / 4;
+  background: #1a1a1a;
+  overflow: hidden;
   cursor: pointer;
 }
 
-.feed-photo img {
+.grid-photo img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  transition: opacity 0.3s ease;
+  transition: transform 0.45s ease;
 }
 
-.feed-photo:hover img {
-  opacity: 0.94;
+.grid-photo:hover img {
+  transform: scale(1.03);
 }
 
 .series-bottom-nav {
   max-width: 720px;
-  margin: 100px auto 60px;
+  margin: 90px auto 60px;
   padding: 0 24px;
   display: flex;
   gap: 20px;
@@ -406,6 +405,10 @@ a {
 .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
+@media (max-width: 960px) {
+  .grid-series-gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
 @media (max-width: 860px) {
   .fixed-header { padding: 0 14px; height: 78px; }
   .brand-logo { font-size: 22px; }
@@ -415,7 +418,6 @@ a {
   .c-slide { flex: 0 0 85%; height: 62vh; min-height: 360px; }
   .series-section { padding: 20px 18px 40px; }
   .series-editorial-grid { grid-template-columns: 1fr; gap: 56px; }
-  .series-card-v2.offset-down { margin-top: 0; }
-  .vertical-series-feed { padding: 0 16px; gap: 36px; }
+  .grid-series-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
   .price-section { margin-top: 80px; padding: 0 18px 80px; }
 }
