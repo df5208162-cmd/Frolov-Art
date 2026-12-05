@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Серия работ — ART DM</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+
+  <header class="fixed-header">
+    <nav class="nav-side nav-left">
+      <a href="index.html#series">← СЕРИИ</a>
+      <a href="series.html?id=all">ПОРТФОЛИО</a>
+    </nav>
+
+    <a href="index.html" class="brand-logo" aria-label="ART DM">ART DM</a>
+
+    <nav class="nav-side nav-right">
+      <a href="index.html#price">ЦЕНА</a>
+      <a href="index.html#contact" class="accent-red">КОНТАКТЫ</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <section class="series-page-head">
+      <div class="section-tag">СЕРИЯ РАБОТ</div>
+      <h1 id="seriesTitle">НАСТЯ</h1>
+    </section>
+
+    <section class="series-full-gallery" id="seriesGallery"></section>
+
+    <div class="series-bottom-nav">
+      <a href="index.html#series" class="btn btn-narrow">← КО ВСЕМ СЕРИЯМ</a>
+      <a href="https://t.me" target="_blank" class="btn btn-narrow btn-light">ЗАПИСАТЬСЯ</a>
+    </div>
+  </main>
+
+  <footer class="unicorn-footer">
+    <a href="index.html" class="brand-logo footer-logo">ART DM</a>
+    <div class="footer-contacts">
+      <a href="https://t.me" target="_blank">TELEGRAM</a>
+      <span>MOSCOW</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-btn lb-close" id="lbClose">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-btn lb-next" id="lbNext">›</button>
+  </div>
+
+  <script src="script.js?v=15"></script>
+</body>
+</html>
