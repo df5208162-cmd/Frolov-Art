@@ -1,8 +1,8 @@
-// Настройки серий (номера фото от и до)
 const seriesData = {
   1: { title: 'СЕРИЯ I', start: 1, end: 7 },
   2: { title: 'СЕРИЯ II', start: 8, end: 15 },
-  3: { title: 'СЕРИЯ III', start: 16, end: 22 }
+  3: { title: 'СЕРИЯ III', start: 16, end: 22 },
+  all: { title: 'ВСЕ РАБОТЫ', start: 1, end: 22 }
 };
 
 const box = document.getElementById('lightbox');
@@ -29,42 +29,28 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// 1. Логика главной страницы: горизонтальная карусель из всех широких фото (0.jpg — 22.jpg)
-const track = document.getElementById('horizontalTrack');
+// 1. Управление каруселью на главной странице
+const track = document.getElementById('carouselTrack');
 if (track) {
-  const widePhotos = [];
-  for (let i = 0; i <= 22; i++) {
-    const img = new Image();
-    img.src = `${i}.jpg`;
-    img.onload = () => {
-      if (img.naturalWidth > img.naturalHeight) {
-        const slide = document.createElement('div');
-        slide.className = 'carousel-item';
-        const visibleImg = document.createElement('img');
-        visibleImg.src = `${i}.jpg`;
-        visibleImg.alt = `Горизонтальный кадр ${i}`;
-        slide.appendChild(visibleImg);
+  const slides = Array.from(track.querySelectorAll('.c-slide'));
+  const photos = slides.map(s => s.querySelector('img').getAttribute('src'));
 
-        const idx = widePhotos.push(`${i}.jpg`) - 1;
-        slide.onclick = () => openLightbox(widePhotos, idx);
-        track.appendChild(slide);
-      }
-    };
-  }
+  slides.forEach((slide, idx) => {
+    slide.onclick = () => openLightbox(photos, idx);
+  });
 
-  // Прокрутка стрелками и колесиком мыши
-  document.getElementById('cPrev').onclick = () => track.scrollBy({ left: -520, behavior: 'smooth' });
-  document.getElementById('cNext').onclick = () => track.scrollBy({ left: 520, behavior: 'smooth' });
+  document.getElementById('cPrev').onclick = () => {
+    const step = track.clientWidth / (window.innerWidth > 860 ? 3 : 1);
+    track.scrollBy({ left: -step, behavior: 'smooth' });
+  };
 
-  track.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      e.preventDefault();
-      track.scrollLeft += e.deltaY;
-    }
-  }, { passive: false });
+  document.getElementById('cNext').onclick = () => {
+    const step = track.clientWidth / (window.innerWidth > 860 ? 3 : 1);
+    track.scrollBy({ left: step, behavior: 'smooth' });
+  };
 }
 
-// 2. Логика страницы серии (series.html)
+// 2. Страница конкретной серии (series.html)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
@@ -72,7 +58,7 @@ if (seriesGallery) {
   const info = seriesData[id] || seriesData[1];
 
   document.getElementById('seriesTitle').textContent = info.title;
-  document.title = `${info.title} — thrash FD`;
+  document.title = `${info.title} — THRASH FD`;
 
   const photos = [];
   for (let i = info.start; i <= info.end; i++) {
@@ -96,19 +82,10 @@ if (seriesGallery) {
   });
 }
 
-// Управление лайтбоксом
-if (document.getElementById('lbClose')) {
-  document.getElementById('lbClose').onclick = closeLightbox;
-}
-if (document.getElementById('lbPrev')) {
-  document.getElementById('lbPrev').onclick = () => stepLightbox(-1);
-}
-if (document.getElementById('lbNext')) {
-  document.getElementById('lbNext').onclick = () => stepLightbox(1);
-}
-if (box) {
-  box.onclick = (e) => { if (e.target === box) closeLightbox(); };
-}
+if (document.getElementById('lbClose')) document.getElementById('lbClose').onclick = closeLightbox;
+if (document.getElementById('lbPrev')) document.getElementById('lbPrev').onclick = () => stepLightbox(-1);
+if (document.getElementById('lbNext')) document.getElementById('lbNext').onclick = () => stepLightbox(1);
+if (box) box.onclick = (e) => { if (e.target === box) closeLightbox(); };
 
 document.addEventListener('keydown', (e) => {
   if (!box || !box.classList.contains('open')) return;
@@ -117,7 +94,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') stepLightbox(-1);
 });
 
-// Автоподстановка Telegram @F0sce_dop во все кнопки
 document.querySelectorAll('a[href*="t.me"]').forEach(link => {
   link.href = 'https://' + 't.me/' + 'F0sce_dop';
 });
