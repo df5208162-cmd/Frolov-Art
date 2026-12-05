@@ -3,9 +3,14 @@ const totalPhotos = 22;
 const grid = document.getElementById('gallery');
 const box = document.getElementById('lightbox');
 const boxImg = document.getElementById('lbImg');
+
+let rangeStart = startPhoto;
+let rangeEnd = totalPhotos;
 let current = startPhoto;
 
-function openPhoto(num) {
+function openPhoto(num, min = startPhoto, max = totalPhotos) {
+  rangeStart = min;
+  rangeEnd = max;
   current = num;
   boxImg.src = `${current}.jpg`;
   box.classList.add('open');
@@ -19,9 +24,9 @@ function closePhoto() {
 
 function stepPhoto(dir) {
   current += dir;
-  if (current > totalPhotos) current = startPhoto;
-  if (current < startPhoto) current = totalPhotos;
-  openPhoto(current);
+  if (current > rangeEnd) current = rangeStart;
+  if (current < rangeStart) current = rangeEnd;
+  boxImg.src = `${current}.jpg`;
 }
 
 for (let i = startPhoto; i <= totalPhotos; i++) {
@@ -33,16 +38,19 @@ for (let i = startPhoto; i <= totalPhotos; i++) {
   img.loading = 'lazy';
   img.alt = `Арт-фотография Москва ${i}`;
   
-  img.onload = () => {
-    if (img.naturalWidth > img.naturalHeight) {
-      item.classList.add('is-wide');
-    }
-  };
-  
   item.appendChild(img);
-  item.onclick = () => openPhoto(i);
+  item.onclick = () => openPhoto(i, startPhoto, totalPhotos);
   grid.appendChild(item);
 }
+
+// Клик по карточке серии открывает просмотр именно этой серии
+document.querySelectorAll('.series-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const s = Number(card.dataset.start);
+    const e = Number(card.dataset.end);
+    openPhoto(s, s, e);
+  });
+});
 
 document.getElementById('lbClose').onclick = closePhoto;
 document.getElementById('lbPrev').onclick = () => stepPhoto(-1);
