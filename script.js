@@ -29,7 +29,7 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// 1. Управление каруселью на главной странице
+// Карусель 3 фото в ряд: 2, 6, 9, 12, 16, 10
 const track = document.getElementById('carouselTrack');
 if (track) {
   const slides = Array.from(track.querySelectorAll('.c-slide'));
@@ -50,7 +50,7 @@ if (track) {
   };
 }
 
-// 2. Страница конкретной серии (series.html)
+// Страница полной серии (series.html)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
