@@ -23,13 +23,13 @@ a {
   transition: all 0.25s ease;
 }
 
-/* Фиксированная симметричная шапка */
+/* Фиксированная шапка с контрастным белым штампом */
 .fixed-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 104px;
+  height: 106px;
   padding: 0 6%;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -54,18 +54,17 @@ a {
 .nav-side a:hover { color: #ffffff; }
 .nav-side .accent-red { color: #d93829; }
 
-/* Белый квадрат с красным жирным текстом THRASH FD */
 .brand-stamp {
-  width: 72px;
-  height: 72px;
-  background: #f4f4f2;
+  width: 74px;
+  height: 74px;
+  background-color: #f4f4f2 !important;
+  color: #d93829 !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-family: 'Anton', Impact, sans-serif;
-  color: #d93829;
-  font-size: 19px;
+  font-size: 20px;
   line-height: 0.95;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -77,14 +76,14 @@ a {
 }
 
 .main-wrap {
-  padding-top: 126px;
+  padding-top: 120px;
 }
 
-/* Карусель 3 фото в ряд без зазоров */
+/* Крупная карусель на весь первый экран без рамок и обрезки */
 .carousel-section {
-  max-width: 1220px;
+  max-width: 1380px;
   margin: 0 auto 130px;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 .carousel-frame {
@@ -106,22 +105,30 @@ a {
 
 .c-slide {
   flex: 0 0 33.3333%;
-  aspect-ratio: 3 / 4.3;
+  height: 78vh;
+  max-height: 760px;
+  min-height: 460px;
   scroll-snap-align: start;
   cursor: pointer;
   overflow: hidden;
-  background: #1a1a1a;
+  background: #141414;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .c-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
   transition: transform 0.5s ease;
 }
 
-.c-slide:hover img { transform: scale(1.02); }
+.c-slide:hover img {
+  transform: scale(1.015);
+}
 
 .c-arrow {
   position: absolute;
@@ -131,19 +138,19 @@ a {
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 300;
-  padding: 16px 20px;
+  padding: 18px 22px;
   cursor: pointer;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
   opacity: 0.85;
 }
 
 .c-arrow:hover { opacity: 1; }
-.c-prev { left: 8px; }
-.c-next { right: 8px; }
+.c-prev { left: 10px; }
+.c-next { right: 10px; }
 
-/* Блок серий 1 в 1 как на третьем фото */
+/* Блок серий */
 .series-section {
   max-width: 1080px;
   margin: 0 auto;
@@ -183,13 +190,8 @@ a {
   align-items: start;
 }
 
-.series-card-v2 {
-  display: block;
-}
-
-.series-card-v2.offset-down {
-  margin-top: 64px;
-}
+.series-card-v2 { display: block; }
+.series-card-v2.offset-down { margin-top: 64px; }
 
 .series-img-wrap {
   width: 100%;
@@ -207,9 +209,7 @@ a {
   transition: transform 0.6s ease;
 }
 
-.series-card-v2:hover .series-img-wrap img {
-  transform: scale(1.02);
-}
+.series-card-v2:hover .series-img-wrap img { transform: scale(1.02); }
 
 .series-caption-row {
   text-align: left;
@@ -225,9 +225,7 @@ a {
   color: #eceae4;
 }
 
-.series-btn-row {
-  text-align: center;
-}
+.series-btn-row { text-align: center; }
 
 /* Страница полной серии (series.html) */
 .series-page-head {
@@ -417,11 +415,13 @@ a {
   .fixed-header { padding: 0 14px; height: 86px; }
   .brand-stamp { width: 58px; height: 58px; font-size: 15px; }
   .nav-side { gap: 12px; font-size: 9px; letter-spacing: 0.14em; }
-  .main-wrap { padding-top: 102px; }
+  .main-wrap { padding-top: 100px; }
   .carousel-section { padding: 0 12px; margin-bottom: 72px; }
-  .c-slide { flex: 0 0 85%; }
+  .c-slide { flex: 0 0 85%; height: 62vh; min-height: 360px; }
   .series-section { padding: 20px 18px 40px; }
   .series-editorial-grid { grid-template-columns: 1fr; gap: 56px; }
   .series-card-v2.offset-down { margin-top: 0; }
+  .series-full-gallery { grid-template-columns: 1fr; gap: 36px; padding: 0 18px; }
+  .series-photo.is-wide { grid-column: 1 / 2; max-width: 100%; }
   .price-section { margin-top: 80px; padding: 0 18px 80px; }
 }
