@@ -4,58 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="yandex-verification" content="681c3c67e0346d2b" />
-  <title>Дмитрий Фролов — Арт-фотография | Москва</title>
-  <meta name="description" content="Дмитрий Фролов — портретная и арт-фотография в Москве. Разработка идеи и образа под ключ.">
+  <title>THRASH FD — Дмитрий Фролов | Фотограф Москва</title>
+  <meta name="description" content="Дмитрий Фролов (THRASH FD) — портретная и арт-фотография в Москве.">
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-  <header class="unicorn-header">
-    <a href="#" class="brand">ДМИТРИЙ ФРОЛОВ</a>
-    <nav class="menu">
-      <a href="#work">ПОРТФОЛИО</a>
+  <header class="fixed-header">
+    <nav class="nav-side nav-left">
       <a href="#series">СЕРИИ</a>
+      <a href="series.html?id=all">ПОРТФОЛИО</a>
+    </nav>
+
+    <a href="index.html" class="brand-stamp" aria-label="THRASH FD">
+      <span>THRASH</span>
+      <span>FD</span>
+    </a>
+
+    <nav class="nav-side nav-right">
       <a href="#price">ЦЕНА</a>
-      <a href="#contact">КОНТАКТЫ</a>
+      <a href="#contact" class="accent-red">КОНТАКТЫ</a>
     </nav>
   </header>
 
-  <main class="container">
-    <section class="intro-hero">
-      <div class="intro-photo">
-        <img src="0.jpg" alt="Дмитрий Фролов — Арт-фотография">
-      </div>
-      <div class="intro-caption">ДМИТРИЙ ФРОЛОВ — АРТ-ФОТОГРАФИЯ</div>
-    </section>
-
-    <section id="work" class="showcase-section">
-      <div class="unicorn-showcase" id="gallery"></div>
-    </section>
-
-    <section id="series" class="series-preview-section">
-      <div class="section-subtitle">ИЗБРАННЫЕ ИСТОРИИ</div>
-      <div class="series-grid">
-        <article class="series-card" data-start="1" data-end="7">
-          <div class="series-thumb"><img src="1.jpg" alt="Серия I"></div>
-          <h3>СЕРИЯ I</h3>
-          <span class="watch-link">СМОТРЕТЬ</span>
-        </article>
-        <article class="series-card" data-start="8" data-end="15">
-          <div class="series-thumb"><img src="8.jpg" alt="Серия II"></div>
-          <h3>СЕРИЯ II</h3>
-          <span class="watch-link">СМОТРЕТЬ</span>
-        </article>
-        <article class="series-card" data-start="16" data-end="22">
-          <div class="series-thumb"><img src="16.jpg" alt="Серия III"></div>
-          <h3>СЕРИЯ III</h3>
-          <span class="watch-link">СМОТРЕТЬ</span>
-        </article>
+  <main class="main-wrap">
+    <!-- Карусель 3 фото в ряд -->
+    <section id="carousel" class="carousel-section">
+      <div class="carousel-frame">
+        <button type="button" class="c-arrow c-prev" id="cPrev" aria-label="Назад">‹</button>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button type="button" class="c-arrow c-next" id="cNext" aria-label="Вперед">›</button>
       </div>
     </section>
 
+    <!-- Блок серий 1 в 1 как на третьем фото -->
+    <section id="series" class="series-section">
+      <div class="series-top-bar">
+        <a href="series.html?id=all" class="btn-outline-sm">ВСЕ СЕРИИ</a>
+      </div>
+
+      <div class="series-editorial-grid">
+        <a href="series.html?id=1" class="series-card-v2">
+          <div class="series-img-wrap">
+            <img src="1.jpg" alt="Серия I">
+          </div>
+          <div class="series-caption-row">
+            <h3>СЕРИЯ I</h3>
+          </div>
+          <div class="series-btn-row">
+            <span class="btn-outline-sm">СМОТРЕТЬ</span>
+          </div>
+        </a>
+
+        <a href="series.html?id=2" class="series-card-v2 offset-down">
+          <div class="series-img-wrap">
+            <img src="8.jpg" alt="Серия II">
+          </div>
+          <div class="series-caption-row">
+            <h3>СЕРИЯ II</h3>
+          </div>
+          <div class="series-btn-row">
+            <span class="btn-outline-sm">СМОТРЕТЬ</span>
+          </div>
+        </a>
+
+        <a href="series.html?id=3" class="series-card-v2">
+          <div class="series-img-wrap">
+            <img src="16.jpg" alt="Серия III">
+          </div>
+          <div class="series-caption-row">
+            <h3>СЕРИЯ III</h3>
+          </div>
+          <div class="series-btn-row">
+            <span class="btn-outline-sm">СМОТРЕТЬ</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Прайс -->
     <section id="price" class="price-section">
       <div class="price-box">
         <div class="price-head">
@@ -76,10 +106,13 @@
   </main>
 
   <footer id="contact" class="unicorn-footer">
-    <div class="footer-name">DMITRY FROLOV</div>
+    <a href="index.html" class="brand-stamp footer-stamp">
+      <span>THRASH</span>
+      <span>FD</span>
+    </a>
     <nav class="footer-nav">
-      <a href="#work">PORTFOLIO</a>
       <a href="#series">SERIES</a>
+      <a href="series.html?id=all">PORTFOLIO</a>
       <a href="#price">PRICE</a>
       <a href="#contact">CONTACT</a>
     </nav>
@@ -96,6 +129,6 @@
     <button class="lb-btn lb-next" id="lbNext" aria-label="Вперед">›</button>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
