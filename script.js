@@ -1,8 +1,10 @@
 const seriesData = {
-  1: { title: 'СЕРИЯ I', start: 1, end: 7 },
-  2: { title: 'СЕРИЯ II', start: 8, end: 15 },
-  3: { title: 'СЕРИЯ III', start: 16, end: 22 },
-  all: { title: 'ВСЕ РАБОТЫ', start: 1, end: 22 }
+  1: { title: 'НАСТЯ', photos: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg'] },
+  2: { title: 'ПЕТЯ', photos: ['8.jpg', '9.jpg', '10.jpg', '11.jpg', '12.jpg', '13.jpg', '14.jpg'] },
+  all: {
+    title: 'ВСЕ РАБОТЫ',
+    photos: Array.from({ length: 22 }, (_, i) => `${i + 1}.jpg`)
+  }
 };
 
 const box = document.getElementById('lightbox');
@@ -29,28 +31,58 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// Карусель 3 фото в ряд: 2, 6, 9, 12, 16, 10
+// 1. Зацикленная карусель на главной странице
 const track = document.getElementById('carouselTrack');
 if (track) {
-  const slides = Array.from(track.querySelectorAll('.c-slide'));
-  const photos = slides.map(s => s.querySelector('img').getAttribute('src'));
+  const origSlides = Array.from(track.querySelectorAll('.c-slide'));
+  const photos = origSlides.map(s => s.querySelector('img').getAttribute('src'));
 
-  slides.forEach((slide, idx) => {
-    slide.onclick = () => openLightbox(photos, idx);
+  // Клонируем первые 3 слайда в конец для бесшовного цикла
+  origSlides.slice(0, 3).forEach(slide => {
+    track.appendChild(slide.cloneNode(true));
   });
 
-  document.getElementById('cPrev').onclick = () => {
-    const step = track.clientWidth / (window.innerWidth > 860 ? 3 : 1);
-    track.scrollBy({ left: -step, behavior: 'smooth' });
-  };
+  const allSlides = Array.from(track.querySelectorAll('.c-slide'));
+  allSlides.forEach((slide, idx) => {
+    slide.onclick = () => openLightbox(photos, idx % photos.length);
+  });
+
+  const getStep = () => track.clientWidth / (window.innerWidth > 860 ? 3 : 1);
+  const getLoopPoint = () => getStep() * origSlides.length;
 
   document.getElementById('cNext').onclick = () => {
-    const step = track.clientWidth / (window.innerWidth > 860 ? 3 : 1);
-    track.scrollBy({ left: step, behavior: 'smooth' });
+    const loopPoint = getLoopPoint();
+    if (track.scrollLeft >= loopPoint - 5) {
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = 0;
+      void track.offsetWidth;
+      track.style.scrollBehavior = 'smooth';
+    }
+    track.scrollBy({ left: getStep(), behavior: 'smooth' });
   };
+
+  document.getElementById('cPrev').onclick = () => {
+    const loopPoint = getLoopPoint();
+    if (track.scrollLeft <= 5) {
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = loopPoint;
+      void track.offsetWidth;
+      track.style.scrollBehavior = 'smooth';
+    }
+    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+  };
+
+  track.addEventListener('scroll', () => {
+    const loopPoint = getLoopPoint();
+    if (track.scrollLeft >= loopPoint + 2) {
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft -= loopPoint;
+      track.style.scrollBehavior = 'smooth';
+    }
+  });
 }
 
-// Страница полной серии (series.html)
+// 2. Вертикальная лента фотографий на странице серии (series.html)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
@@ -58,26 +90,13 @@ if (seriesGallery) {
   const info = seriesData[id] || seriesData[1];
 
   document.getElementById('seriesTitle').textContent = info.title;
-  document.title = `${info.title} — THRASH FD`;
+  document.title = `${info.title} — ART DM`;
 
-  const photos = [];
-  for (let i = info.start; i <= info.end; i++) {
-    photos.push(`${i}.jpg`);
-  }
-
-  photos.forEach((src, index) => {
+  info.photos.forEach((src, index) => {
     const card = document.createElement('div');
-    card.className = 'series-photo';
-    const img = document.createElement('img');
-    img.src = src;
-    img.loading = 'lazy';
-    img.onload = () => {
-      if (img.naturalWidth > img.naturalHeight) {
-        card.classList.add('is-wide');
-      }
-    };
-    card.appendChild(img);
-    card.onclick = () => openLightbox(photos, index);
+    card.className = 'feed-photo';
+    card.innerHTML = `<img src="${src}" loading="lazy" alt="${info.title} ${index + 1}">`;
+    card.onclick = () => openLightbox(info.photos, index);
     seriesGallery.appendChild(card);
   });
 }
