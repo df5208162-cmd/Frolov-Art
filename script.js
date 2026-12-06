@@ -41,55 +41,62 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// 1. Бесконечная цикличная карусель на главной странице
+// 1. Бесконечная двусторонняя карусель (влево и вправо без остановки)
 const track = document.getElementById('carouselTrack');
 if (track) {
   const origSlides = Array.from(track.querySelectorAll('.c-slide'));
   const photos = origSlides.map(s => s.querySelector('img').getAttribute('src'));
 
-  // Клонируем весь набор слайдов в конец для идеального цикла
-  const clones = origSlides.map(slide => {
-    const clone = slide.cloneNode(true);
-    track.appendChild(clone);
-    return clone;
-  });
+  // Ставим копию слайдов в начало (слева) и в конец (справа)
+  const leftClones = origSlides.map(s => s.cloneNode(true));
+  leftClones.reverse().forEach(clone => track.insertBefore(clone, track.firstChild));
+
+  const rightClones = origSlides.map(s => s.cloneNode(true));
+  rightClones.forEach(clone => track.appendChild(clone));
 
   const allSlides = Array.from(track.querySelectorAll('.c-slide'));
   allSlides.forEach((slide, idx) => {
     slide.onclick = () => openLightbox(photos, idx % photos.length);
   });
 
-  const getLoopPoint = () => clones[0].offsetLeft - origSlides[0].offsetLeft;
-  const getStep = () => {
-    const first = origSlides[0];
-    return first ? first.offsetWidth + 4 : 420;
+  const getBlockWidth = () => rightClones[0].offsetLeft - origSlides[0].offsetLeft;
+  const getStep = () => origSlides[0].offsetWidth + 6;
+
+  const initPosition = () => {
+    const w = getBlockWidth();
+    if (w > 0) track.scrollLeft = w;
   };
 
-  document.getElementById('cNext').onclick = () => {
-    const loopPoint = getLoopPoint();
-    if (loopPoint > 0 && track.scrollLeft >= loopPoint - 5) {
-      track.scrollLeft -= loopPoint;
+  window.addEventListener('load', initPosition);
+  initPosition();
+
+  let isResetting = false;
+  track.addEventListener('scroll', () => {
+    if (isResetting) return;
+    const w = getBlockWidth();
+    if (w <= 0) return;
+
+    if (track.scrollLeft >= w * 2 - 10) {
+      isResetting = true;
+      track.scrollLeft -= w;
+      requestAnimationFrame(() => { isResetting = false; });
+    } else if (track.scrollLeft <= 10) {
+      isResetting = true;
+      track.scrollLeft += w;
+      requestAnimationFrame(() => { isResetting = false; });
     }
+  });
+
+  document.getElementById('cNext').onclick = () => {
     track.scrollBy({ left: getStep(), behavior: 'smooth' });
   };
 
   document.getElementById('cPrev').onclick = () => {
-    const loopPoint = getLoopPoint();
-    if (loopPoint > 0 && track.scrollLeft <= 5) {
-      track.scrollLeft += loopPoint;
-    }
     track.scrollBy({ left: -getStep(), behavior: 'smooth' });
   };
-
-  track.addEventListener('scroll', () => {
-    const loopPoint = getLoopPoint();
-    if (loopPoint > 0 && track.scrollLeft >= loopPoint) {
-      track.scrollLeft -= loopPoint;
-    }
-  });
 }
 
-// 2. Сетка-галерея 3 крупных фото в ряд на странице серии и портфолио
+// 2. Журнальная сетка 3 колонки без обрезки пропорций (Настя, Петя, Портфолио)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
