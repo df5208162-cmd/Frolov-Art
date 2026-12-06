@@ -8,7 +8,7 @@ const seriesData = {
     photos: ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg']
   },
   all: {
-    title: 'ВСЕ РАБОТЫ',
+    title: 'ПОРТФОЛИО',
     photos: [
       'n1.jpg', 'n2.jpg', 'n3.jpg', 'n4.jpg', 'n5.jpg', 'n6.jpg', 'n7.jpg',
       'p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg',
@@ -41,14 +41,17 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// 1. Зацикленная большая карусель на главной странице
+// 1. Бесконечная цикличная карусель на главной странице
 const track = document.getElementById('carouselTrack');
 if (track) {
   const origSlides = Array.from(track.querySelectorAll('.c-slide'));
   const photos = origSlides.map(s => s.querySelector('img').getAttribute('src'));
 
-  origSlides.slice(0, 4).forEach(slide => {
-    track.appendChild(slide.cloneNode(true));
+  // Клонируем весь набор слайдов в конец для идеального цикла
+  const clones = origSlides.map(slide => {
+    const clone = slide.cloneNode(true);
+    track.appendChild(clone);
+    return clone;
   });
 
   const allSlides = Array.from(track.querySelectorAll('.c-slide'));
@@ -56,45 +59,37 @@ if (track) {
     slide.onclick = () => openLightbox(photos, idx % photos.length);
   });
 
+  const getLoopPoint = () => clones[0].offsetLeft - origSlides[0].offsetLeft;
   const getStep = () => {
-    const first = track.querySelector('.c-slide');
+    const first = origSlides[0];
     return first ? first.offsetWidth + 4 : 420;
   };
-  const getLoopPoint = () => getStep() * origSlides.length;
 
   document.getElementById('cNext').onclick = () => {
     const loopPoint = getLoopPoint();
-    if (track.scrollLeft >= loopPoint - 10) {
-      track.style.scrollBehavior = 'auto';
-      track.scrollLeft = 0;
-      void track.offsetWidth;
-      track.style.scrollBehavior = 'smooth';
+    if (loopPoint > 0 && track.scrollLeft >= loopPoint - 5) {
+      track.scrollLeft -= loopPoint;
     }
     track.scrollBy({ left: getStep(), behavior: 'smooth' });
   };
 
   document.getElementById('cPrev').onclick = () => {
     const loopPoint = getLoopPoint();
-    if (track.scrollLeft <= 10) {
-      track.style.scrollBehavior = 'auto';
-      track.scrollLeft = loopPoint;
-      void track.offsetWidth;
-      track.style.scrollBehavior = 'smooth';
+    if (loopPoint > 0 && track.scrollLeft <= 5) {
+      track.scrollLeft += loopPoint;
     }
     track.scrollBy({ left: -getStep(), behavior: 'smooth' });
   };
 
   track.addEventListener('scroll', () => {
     const loopPoint = getLoopPoint();
-    if (track.scrollLeft >= loopPoint + 5) {
-      track.style.scrollBehavior = 'auto';
+    if (loopPoint > 0 && track.scrollLeft >= loopPoint) {
       track.scrollLeft -= loopPoint;
-      track.style.scrollBehavior = 'smooth';
     }
   });
 }
 
-// 2. Сетка-галерея 4 фото в ряд на странице серии (series.html)
+// 2. Сетка-галерея 3 крупных фото в ряд на странице серии и портфолио
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
