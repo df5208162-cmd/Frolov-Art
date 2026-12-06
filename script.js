@@ -1,17 +1,26 @@
-const seriesData = {
-  1: {
+const seriesList = [
+  {
+    id: '1',
     title: 'НАСТЯ',
+    cover: 'n6.jpg',
     photos: ['n1.jpg', 'n2.jpg', 'n3.jpg', 'n4.jpg', 'n5.jpg', 'n6.jpg', 'n7.jpg']
   },
-  2: {
+  {
+    id: '2',
     title: 'ПЕТЯ',
+    cover: 'p1.jpg',
     photos: ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg']
-  },
+  }
+];
+
+const seriesData = {
+  1: seriesList[0],
+  2: seriesList[1],
   all: {
     title: 'ПОРТФОЛИО',
     photos: [
-      'n1.jpg', 'n2.jpg', 'n3.jpg', 'n4.jpg', 'n5.jpg', 'n6.jpg', 'n7.jpg',
-      'p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg',
+      ...seriesList[0].photos,
+      ...seriesList[1].photos,
       ...Array.from({ length: 22 }, (_, i) => `${i + 1}.jpg`)
     ]
   }
@@ -41,13 +50,12 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// 1. Бесконечная двусторонняя карусель (влево и вправо без остановки)
+// 1. Бесконечная двусторонняя карусель на главной странице
 const track = document.getElementById('carouselTrack');
 if (track) {
   const origSlides = Array.from(track.querySelectorAll('.c-slide'));
   const photos = origSlides.map(s => s.querySelector('img').getAttribute('src'));
 
-  // Ставим копию слайдов в начало (слева) и в конец (справа)
   const leftClones = origSlides.map(s => s.cloneNode(true));
   leftClones.reverse().forEach(clone => track.insertBefore(clone, track.firstChild));
 
@@ -96,23 +104,53 @@ if (track) {
   };
 }
 
-// 2. Журнальная сетка 3 колонки без обрезки пропорций (Настя, Петя, Портфолио)
+// 2. Страница всех серий (id=list) или конкретной серии (id=1, id=2, id=all)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id') || '1';
-  const info = seriesData[id] || seriesData[1];
+  const titleEl = document.getElementById('seriesTitle');
+  const tagEl = document.getElementById('seriesTag');
+  const backBtn = document.getElementById('allSeriesBackBtn');
 
-  document.getElementById('seriesTitle').textContent = info.title;
-  document.title = `${info.title} — ART DM`;
+  if (id === 'list') {
+    if (tagEl) tagEl.textContent = 'КАТАЛОГ ИСТОРИЙ';
+    titleEl.textContent = 'ВСЕ СЕРИИ';
+    document.title = 'Все серии — ART DM';
+    if (backBtn) {
+      backBtn.href = 'index.html';
+      backBtn.textContent = '← НА ГЛАВНУЮ';
+    }
 
-  info.photos.forEach((src, index) => {
-    const card = document.createElement('div');
-    card.className = 'grid-photo';
-    card.innerHTML = `<img src="${src}" loading="lazy" alt="${info.title} ${index + 1}">`;
-    card.onclick = () => openLightbox(info.photos, index);
-    seriesGallery.appendChild(card);
-  });
+    seriesGallery.className = 'series-editorial-grid';
+    seriesGallery.style.maxWidth = '1180px';
+    seriesGallery.style.margin = '0 auto';
+    seriesGallery.style.padding = '0 24px';
+
+    seriesList.forEach(item => {
+      const card = document.createElement('a');
+      card.href = `series.html?id=${item.id}`;
+      card.className = 'series-card-v2';
+      card.innerHTML = `
+        <div class="series-img-wrap"><img src="${item.cover}" alt="${item.title}"></div>
+        <div class="series-caption-row"><h3>${item.title}</h3></div>
+        <div class="series-btn-row"><span class="btn-outline-sm">СМОТРЕТЬ</span></div>
+      `;
+      seriesGallery.appendChild(card);
+    });
+  } else {
+    const info = seriesData[id] || seriesData[1];
+    titleEl.textContent = info.title;
+    document.title = `${info.title} — ART DM`;
+
+    info.photos.forEach((src, index) => {
+      const card = document.createElement('div');
+      card.className = 'grid-photo';
+      card.innerHTML = `<img src="${src}" loading="lazy" alt="${info.title} ${index + 1}">`;
+      card.onclick = () => openLightbox(info.photos, index);
+      seriesGallery.appendChild(card);
+    });
+  }
 }
 
 if (document.getElementById('lbClose')) document.getElementById('lbClose').onclick = closeLightbox;
