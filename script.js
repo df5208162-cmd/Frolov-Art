@@ -1,9 +1,19 @@
 const seriesData = {
-  1: { title: 'НАСТЯ', photos: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg'] },
-  2: { title: 'ПЕТЯ', photos: ['8.jpg', '9.jpg', '10.jpg', '11.jpg', '12.jpg', '13.jpg', '14.jpg'] },
+  1: {
+    title: 'НАСТЯ',
+    photos: ['n1.jpg', 'n2.jpg', 'n3.jpg', 'n4.jpg', 'n5.jpg', 'n6.jpg', 'n7.jpg']
+  },
+  2: {
+    title: 'ПЕТЯ',
+    photos: ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg']
+  },
   all: {
     title: 'ВСЕ РАБОТЫ',
-    photos: Array.from({ length: 22 }, (_, i) => `${i + 1}.jpg`)
+    photos: [
+      'n1.jpg', 'n2.jpg', 'n3.jpg', 'n4.jpg', 'n5.jpg', 'n6.jpg', 'n7.jpg',
+      'p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg',
+      ...Array.from({ length: 22 }, (_, i) => `${i + 1}.jpg`)
+    ]
   }
 };
 
@@ -31,13 +41,13 @@ function stepLightbox(dir) {
   boxImg.src = currentList[currentIndex];
 }
 
-// 1. Зацикленная карусель на главной странице
+// 1. Зацикленная большая карусель на главной странице
 const track = document.getElementById('carouselTrack');
 if (track) {
   const origSlides = Array.from(track.querySelectorAll('.c-slide'));
   const photos = origSlides.map(s => s.querySelector('img').getAttribute('src'));
 
-  origSlides.slice(0, 3).forEach(slide => {
+  origSlides.slice(0, 4).forEach(slide => {
     track.appendChild(slide.cloneNode(true));
   });
 
@@ -46,12 +56,15 @@ if (track) {
     slide.onclick = () => openLightbox(photos, idx % photos.length);
   });
 
-  const getStep = () => track.clientWidth / (window.innerWidth > 860 ? 3 : 1);
+  const getStep = () => {
+    const first = track.querySelector('.c-slide');
+    return first ? first.offsetWidth + 4 : 420;
+  };
   const getLoopPoint = () => getStep() * origSlides.length;
 
   document.getElementById('cNext').onclick = () => {
     const loopPoint = getLoopPoint();
-    if (track.scrollLeft >= loopPoint - 5) {
+    if (track.scrollLeft >= loopPoint - 10) {
       track.style.scrollBehavior = 'auto';
       track.scrollLeft = 0;
       void track.offsetWidth;
@@ -62,7 +75,7 @@ if (track) {
 
   document.getElementById('cPrev').onclick = () => {
     const loopPoint = getLoopPoint();
-    if (track.scrollLeft <= 5) {
+    if (track.scrollLeft <= 10) {
       track.style.scrollBehavior = 'auto';
       track.scrollLeft = loopPoint;
       void track.offsetWidth;
@@ -73,7 +86,7 @@ if (track) {
 
   track.addEventListener('scroll', () => {
     const loopPoint = getLoopPoint();
-    if (track.scrollLeft >= loopPoint + 2) {
+    if (track.scrollLeft >= loopPoint + 5) {
       track.style.scrollBehavior = 'auto';
       track.scrollLeft -= loopPoint;
       track.style.scrollBehavior = 'smooth';
