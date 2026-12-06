@@ -85,7 +85,6 @@ a {
   display: flex;
   gap: 4px;
   overflow-x: auto;
-  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
@@ -205,7 +204,7 @@ a {
 
 .series-btn-row { text-align: center; }
 
-/* Обычная сетка-галерея 4 фото в ряд внутри серий и портфолио */
+/* Крупная сетка-галерея 3 фото в ряд для серий Настя, Петя и Портфолио */
 .series-page-head {
   text-align: center;
   padding: 36px 20px 56px;
@@ -227,12 +226,12 @@ a {
 }
 
 .grid-series-gallery {
-  max-width: 1320px;
+  max-width: 1520px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 24px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .grid-photo {
@@ -404,7 +403,7 @@ a {
 .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
 @media (max-width: 960px) {
-  .grid-series-gallery { grid-template-columns: repeat(3, 1fr); }
+  .grid-series-gallery { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -419,3 +418,4 @@ a {
   .grid-series-gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
   .price-section { margin-top: 80px; padding: 0 18px 80px; }
 }
+
