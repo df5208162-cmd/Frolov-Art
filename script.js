@@ -10,17 +10,49 @@ const seriesList = [
     title: 'ПЕТЯ',
     cover: 'p1.jpg',
     photos: ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg']
+  },
+  {
+    id: '3',
+    title: 'ПЕТЯ & АЛИНА',
+    cover: 'pa3.jpg',
+    photos: ['pa1.jpg', 'pa2.jpg', 'pa3.jpg', 'pa4.jpg', 'pa5.jpg', 'pa6.jpg', 'pa7.jpg', 'pa8.jpg', 'pa9.jpg', 'pa10.jpg']
+  },
+  {
+    id: '4',
+    title: 'АНГЕЛ',
+    cover: 'an4.jpg',
+    photos: ['an1.jpg', 'an2.jpg', 'an3.jpg', 'an4.jpg', 'an5.jpg', 'an6.jpg', 'an7.jpg', 'an8.jpg', 'an9.jpg']
+  },
+  {
+    id: '5',
+    title: 'БОЯРЕ',
+    cover: 'bo2.jpg',
+    photos: ['bo1.jpg', 'bo2.jpg', 'bo3.jpg', 'bo4.jpg', 'bo5.jpg', 'bo6.jpg', 'bo7.jpg', 'bo8.jpg', 'bo9.jpg', 'bo10.jpg', 'bo11.jpg']
+  },
+  {
+    id: '6',
+    title: 'ДАНЯ',
+    cover: 'da1.jpg',
+    photos: ['da1.jpg', 'da2.jpg', 'da3.jpg', 'da4.jpg', 'da5.jpg', 'da6.jpg', 'da7.jpg', 'da8.jpg']
   }
 ];
 
 const seriesData = {
   1: seriesList[0],
   2: seriesList[1],
+  3: seriesList[2],
+  4: seriesList[3],
+  5: seriesList[4],
+  6: seriesList[5],
   all: {
     title: 'ПОРТФОЛИО',
     photos: [
       ...seriesList[0].photos,
       ...seriesList[1].photos,
+      ...seriesList[2].photos,
+      ...seriesList[3].photos,
+      ...seriesList[4].photos,
+      ...seriesList[5].photos,
       ...Array.from({ length: 22 }, (_, i) => `${i + 1}.jpg`)
     ]
   }
@@ -104,7 +136,7 @@ if (track) {
   };
 }
 
-// 2. Страница всех серий (id=list) или конкретной серии (id=1, id=2, id=all)
+// 2. Страница всех серий (id=list) или конкретной серии (id=1..6, id=all)
 const seriesGallery = document.getElementById('seriesGallery');
 if (seriesGallery) {
   const params = new URLSearchParams(window.location.search);
