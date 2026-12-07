@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
   <url>
-    <loc>https://frolov-art.vercel.app/</loc<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url>
     <loc>https://frolov-art.vercel.app/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>1.0</priority>
@@ -12,15 +9,5 @@
     <loc>https://vercel.app</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vercel.app</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.8</priority>
-  </url>
-</urlset>
-
-    <lastmod>2026-12-03</lastmod>
-    <priority>1.0</priority>
   </url>
 </urlset>
